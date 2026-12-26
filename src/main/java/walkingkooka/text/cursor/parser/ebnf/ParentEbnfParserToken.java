@@ -31,33 +31,6 @@ abstract class ParentEbnfParserToken extends EbnfParserToken implements HasValue
         this.value = value;
     }
 
-    final List<ParserToken> checkOnlyOneToken() {
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(this.value);
-        final int count = without.size();
-        if (count != 1) {
-            throw new IllegalArgumentException("Expected 1 token(ignoring comments, symbols and whitespace) but was " + count + "=" + this.text());
-        }
-        return without;
-    }
-
-    final List<ParserToken> checkAtLeastTwoTokens() {
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(this.value);
-        final int count = without.size();
-        if (count < 2) {
-            throw new IllegalArgumentException("Expected at least 2 tokens(ignoring comments, symbols and whitespace) but was " + count + "=" + this.text());
-        }
-        return without;
-    }
-
-    final List<ParserToken> checkOnlyTwoTokens() {
-        final List<ParserToken> without = ParserToken.filterWithoutNoise(this.value);
-        final int count = without.size();
-        if (count != 2) {
-            throw new IllegalArgumentException("Expected 2 tokens(ignoring comments, symbols and whitespace) but was " + count + "=" + this.text());
-        }
-        return without;
-    }
-
     @Override
     public final List<ParserToken> value() {
         return this.value;
