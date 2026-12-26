@@ -96,7 +96,12 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
                             unicodeIndex = 0;
                             break;
                         default:
-                            throw new TerminalEbnfParserException("Invalid backslash sequence '" + c + "'");
+                            throw cursor.lineInfo()
+                                    .invalidCharacterException()
+                                    .get()
+                                    .setLabel(
+                                            Optional.of("Escape sequence")
+                                    );
                     }
                     backslash = false;
                     continue;

@@ -17,11 +17,14 @@
 package walkingkooka.text.cursor.parser.ebnf;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.InvalidCharacterException;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.cursor.parser.Parser;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEbnfParserToken> {
+public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEbnfParserToken>
+        implements ThrowableTesting {
 
     @Test
     public void testParseIncompleteFails() {
@@ -34,10 +37,13 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
     }
 
     @Test
-    public void testParseInvalidBackslash() {
-        assertThrows(
-                TerminalEbnfParserException.class,
-                () -> this.parseFailAndCheck("'\\x'")
+    public void testParseInvalidBackslashFails() {
+        this.getMessageAndCheck(
+                assertThrows(
+                        InvalidCharacterException.class,
+                        () -> this.parseFailAndCheck("'\\x'")
+                ),
+                "Invalid \"Escape sequence\" character '\\'' at 3"
         );
     }
 
