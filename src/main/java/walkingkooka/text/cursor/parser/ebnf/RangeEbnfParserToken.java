@@ -36,7 +36,10 @@ final public class RangeEbnfParserToken extends ParentEbnfParserToken {
     private RangeEbnfParserToken(final List<ParserToken> tokens,
                                  final String text) {
         super(tokens, text);
-        this.checkOnlyTwoTokens();
+        ParserToken.filterWithoutNoiseAndCheckCount(
+                tokens,
+                2
+        );
 
         final RangeEbnfParserTokenConsumer checker = RangeEbnfParserTokenConsumer.with();
         tokens.stream()

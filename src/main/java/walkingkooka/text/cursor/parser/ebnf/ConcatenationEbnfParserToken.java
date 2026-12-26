@@ -32,7 +32,10 @@ public final class ConcatenationEbnfParserToken extends ParentEbnfParserToken {
 
     private ConcatenationEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
-        this.checkAtLeastTwoTokens();
+        ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+                tokens,
+                2
+        );
     }
 
     // children.........................................................................................................

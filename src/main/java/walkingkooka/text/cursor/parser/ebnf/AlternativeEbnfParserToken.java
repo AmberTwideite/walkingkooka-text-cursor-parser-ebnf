@@ -32,7 +32,10 @@ final public class AlternativeEbnfParserToken extends ParentEbnfParserToken {
 
     private AlternativeEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
-        this.checkAtLeastTwoTokens();
+        ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+                tokens,
+                2
+        );
     }
 
     // children.........................................................................................................

@@ -33,7 +33,10 @@ public final class ExceptionEbnfParserToken extends ParentEbnfParserToken {
     private ExceptionEbnfParserToken(final List<ParserToken> tokens, final String text) {
         super(tokens, text);
 
-        final List<ParserToken> without = this.checkOnlyTwoTokens();
+        final List<ParserToken> without = ParserToken.filterWithoutNoiseAndCheckCount(
+                tokens,
+                2
+        );
         this.token = without.get(0).cast(EbnfParserToken.class);
         this.exception = without.get(1).cast(EbnfParserToken.class);
     }
