@@ -127,7 +127,7 @@ public final class TerminalEbnfParserTest extends EbnfParserTestCase3<TerminalEb
     public void testParseInvalidUnicodeFails() {
         this.parseThrows(
                 "'\\u0XYZ1",
-                "Invalid unicode sequence 'X'"
+                "Invalid \"Unicode sequence\" character 'Y' at 5"
         );
     }
 
