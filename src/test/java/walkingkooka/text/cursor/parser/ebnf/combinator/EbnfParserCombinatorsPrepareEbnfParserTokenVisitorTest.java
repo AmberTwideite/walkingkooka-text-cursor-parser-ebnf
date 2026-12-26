@@ -27,7 +27,7 @@ public final class EbnfParserCombinatorsPrepareEbnfParserTokenVisitorTest implem
 
     @Override
     public EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<EbnfParserContext> createVisitor() {
-        return new EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<EbnfParserContext>(
+        return new EbnfParserCombinatorsPrepareEbnfParserTokenVisitor<>(
                 EbnfParserCombinatorContext.with(
                         (n) -> {
                             throw new UnsupportedOperationException();
