@@ -77,7 +77,7 @@ final class EbnfParserCombinatorsProxy<C extends ParserContext> {
             case 1:
                 return parsers.get(0);
             default:
-                throw new EbnfParserCombinatorException("Expected 1 but got " + count + " parsers for " + this.token);
+                throw new EbnfParserCombinatorException("Invalid Parser count " + count + " expected 1");
         }
     }
 
