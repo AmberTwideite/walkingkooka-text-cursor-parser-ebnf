@@ -18,9 +18,8 @@ package walkingkooka.text.cursor.parser.ebnf;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.HasValueTesting;
-import walkingkooka.reflect.ClassTesting2;
 import walkingkooka.reflect.IsMethodTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.PublicStaticFactoryTesting;
 import walkingkooka.text.cursor.parser.ParserTokenTesting;
 
@@ -28,7 +27,7 @@ import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> implements ClassTesting2<T>,
+public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> implements PublicClassTesting<T>,
         IsMethodTesting<T>,
         ParserTokenTesting<T>,
         HasValueTesting {
@@ -83,12 +82,7 @@ public abstract class EbnfParserTokenTestCase<T extends EbnfParserToken> impleme
         );
     }
 
-    // ClassTestCase.................................................................................................
-
-    @Override
-    public final JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
-    }
+    // Class............................................................................................................
 
     @Override
     public final String typeNameSuffix() {
