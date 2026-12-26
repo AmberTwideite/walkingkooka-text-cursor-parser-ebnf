@@ -73,7 +73,7 @@ final class EbnfParserCombinatorsProxy<C extends ParserContext> {
 
         switch (count) {
             case 0:
-                throw new EbnfParserCombinatorException("Missing parsers for " + this.token);
+                throw new EbnfParserCombinatorException("Missing Parser for " + this.token);
             case 1:
                 return parsers.get(0);
             default:
