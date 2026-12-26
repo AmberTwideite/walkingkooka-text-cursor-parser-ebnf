@@ -109,7 +109,12 @@ final class TerminalEbnfParser implements Parser<EbnfParserContext>,
                 if (unicodeIndex >= 0) {
                     final int digit = Character.digit(c, 16);
                     if (-1 == digit) {
-                        throw new TerminalEbnfParserException("Invalid unicode sequence '" + c + "'");
+                        throw cursor.lineInfo()
+                                .invalidCharacterException()
+                                .get()
+                                .setLabel(
+                                        Optional.of("Unicode sequence")
+                                );
                     }
                     unicodeChar = (char) (unicodeChar * 16 + digit);
                     unicodeIndex++;
